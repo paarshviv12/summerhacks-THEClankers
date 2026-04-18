@@ -1,0 +1,139 @@
+:root {
+    --primary: #006D66;
+    --dark: #000000;
+    --light: #FFFFFF;
+    --gray: #f4f4f4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--light);
+    color: var(--dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+.demo-spacer {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--dark);
+    color: var(--primary);
+    font-size: 2rem;
+}
+
+/* Stacking Cards Section - Google Tabs Style */
+.scroll-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    background: #f0f0f0; 
+}
+
+.scroll-card {
+    position: sticky;
+    top: 0px; /* Base offset 0 since no navbar */
+    height: 100vh; 
+    width: 100%;
+    background: transparent; 
+    margin: 0; 
+    filter: drop-shadow(-5px -5px 20px rgba(0,0,0,0.08)); 
+    pointer-events: none; 
+}
+
+.card-inner {
+    padding: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto;
+}
+
+.card-header {
+    background: var(--primary);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80px; 
+    width: 25%; 
+    margin-left: calc(var(--index) * 25%); 
+    border-radius: 20px 20px 0 0; 
+}
+
+.card-header h2 {
+    font-size: 1.25rem;
+    color: var(--light);
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-content {
+    height: calc(100vh - 80px); /* 100vh - 80px (header) */
+    width: 100%;
+    background: var(--primary);
+    padding: 4rem;
+    overflow-y: auto;
+}
+
+.content-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.card-content p {
+    font-size: 1.5rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.mock-data {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.data-box {
+    background: var(--light);
+    color: var(--primary);
+    padding: 1.5rem 3rem;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.5rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Alternating Card Colors */
+.scroll-card:nth-child(even) .card-header,
+.scroll-card:nth-child(even) .card-content {
+    background: var(--light);
+}
+
+.scroll-card:nth-child(even) .card-header h2 {
+    color: var(--primary);
+}
+
+.scroll-card:nth-child(even) .card-content p {
+    color: #333;
+}
+
+.scroll-card:nth-child(even) .data-box {
+    background: var(--primary);
+    color: var(--light);
+    box-shadow: 0 8px 20px rgba(0,109,102,0.2);
+}
+
+@media (max-width: 768px) {
+    .card-header h2 { font-size: 1.5rem; }
+    .card-content p { font-size: 1.2rem; }
+}

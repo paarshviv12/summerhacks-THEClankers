@@ -1,0 +1,98 @@
+@font-face {
+    font-family: 'Mickle';
+    src: url('../micklefont/Mickle.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --primary: #006D66;
+    --dark: #000000;
+    --light: #FFFFFF;
+    --gray: #f4f4f4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--light);
+    color: var(--dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar (Context) */
+.navbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: transparent;
+}
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--primary);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh; /* Fits whole screen */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary); /* Base color matches the image */
+    padding: 6rem 4rem 4rem; /* Buffer for navbar */
+    overflow: hidden;
+    margin-top: -90px; /* Offset the sticky navbar to maintain 100vh pure screen fit */
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 75vh;
+    width: 100%;
+}
+
+.line {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+
+.word {
+    font-family: 'Mickle', sans-serif;
+    font-size: 8vw; /* Scales cleanly with screen width */
+    line-height: 1;
+    color: #06cfc2;
+    text-transform: uppercase;
+    transition: opacity 0.5s ease;
+}
+
+.word.fade {
+    opacity: 0;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 4rem; }
+}

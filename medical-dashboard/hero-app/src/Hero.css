@@ -1,0 +1,482 @@
+/* =============================================
+   HERO SECTION
+   ============================================= */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 0;
+  position: relative;
+}
+
+.hero-content {
+  flex: 1;
+  padding-right: 3rem;
+  z-index: 10;
+}
+
+.hero h1 {
+  font-size: 5.5rem;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.hero h1 span {
+  color: var(--teal);
+  position: relative;
+  display: inline-block;
+}
+
+.hero h1 span::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: var(--teal-light);
+  opacity: 0.2;
+  z-index: -1;
+  transform: skewX(-15deg);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+  max-width: 500px;
+  font-weight: 300;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.hero-image {
+  flex: 1.2;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-img-el {
+  max-width: 90%;
+  height: auto;
+  filter: drop-shadow(0px 40px 50px rgba(0, 109, 102, 0.15));
+  z-index: 2;
+  animation: breathe 7s ease-in-out infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.blob-1 {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--teal) 0%, transparent 60%);
+  opacity: 0.15;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 1;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-50%);
+  animation: pulse-blob 12s infinite alternate;
+  pointer-events: none;
+}
+
+/* =============================================
+   DATA BUBBLE WRAPPERS
+   ============================================= */
+.data-bubble-wrapper {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.bubble-pos-1 { top: 12%; right: -5%; z-index: 12; }
+.bubble-pos-2 { bottom: 15%; left: -8%; z-index: 11; }
+.bubble-pos-3 { bottom: -2%; right: 5%; z-index: 13; }
+
+.data-bubble {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
+  padding: 1.5rem;
+  cursor: default;
+  will-change: transform;
+  pointer-events: auto;
+}
+
+.bubble-title {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-low {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  animation: pulse-red 2.5s ease-in-out infinite;
+}
+
+.status-monitor {
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+  50%       { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2); }
+}
+
+/* =============================================
+   HEMOGLOBIN BUBBLE
+   ============================================= */
+.hemoglobin-bubble { width: 240px; }
+
+.hemo-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.hemo-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.hemo-unit {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.waveform-line {
+  stroke: rgba(239, 68, 68, 0.18);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.waveform-line--active {
+  stroke: #ef4444;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: hemo-draw 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards, hemo-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes hemo-draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes hemo-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.35)); }
+  50%       { filter: drop-shadow(0 0 7px rgba(239, 68, 68, 0.85)); }
+}
+
+/* =============================================
+   RINGS BUBBLE
+   ============================================= */
+.rings-bubble { width: 220px; text-align: center; }
+
+.rings-bubble:hover,
+.rings-bubble.hovered {
+  transform: scale(1.06) translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0, 109, 102, 0.12), 0 8px 20px rgba(0, 0, 0, 0.06);
+  border-color: var(--teal-light);
+  z-index: 20;
+}
+
+.health-rings {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.75rem 0;
+}
+
+.health-rings svg {
+  display: block;
+  transform-origin: center center;
+  transition: transform 0.7s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.rings-legend {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* =============================================
+   AI INSIGHT BUBBLE
+   ============================================= */
+.ai-bubble { width: 280px; overflow: hidden; position: relative; }
+
+.ai-bubble:hover,
+.ai-bubble.hovered {
+  transform: scale(1.05) translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0, 109, 102, 0.14), 0 8px 20px rgba(0, 0, 0, 0.06);
+  border-color: var(--teal-light);
+  z-index: 20;
+}
+
+.bubble-sweep {
+  pointer-events: none;
+  position: absolute;
+  top: 0; left: -120%;
+  width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%);
+  transform: skewX(-18deg);
+  transition: left 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ai-bubble:hover .bubble-sweep,
+.ai-bubble.hovered .bubble-sweep { left: 130%; }
+
+.insight-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  line-height: 1.45;
+  margin: 0.5rem 0;
+}
+
+.insight-extra {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+}
+
+.insight-extra.visible { max-height: 120px; opacity: 1; }
+
+.insight-divider { border: none; border-top: 1px solid var(--glass-border); margin: 0.5rem 0; }
+
+.reveal-text {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0 0 0.3rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.insight-extra.visible .reveal-text { opacity: 1; transform: translateY(0); }
+.insight-extra.visible .reveal-text:nth-child(1) { transition-delay: 0.08s; }
+.insight-extra.visible .reveal-text:nth-child(2) { transition-delay: 0.18s; }
+.insight-extra.visible .reveal-text:nth-child(3) { transition-delay: 0.28s; }
+
+/* =============================================
+   NEW BUBBLE POSITIONS
+   ============================================= */
+.bubble-pos-4 { top: 48%; right: -10%; z-index: 12; }
+.bubble-pos-5 { top: -5%; left: -4%; z-index: 11; }
+.bubble-pos-6 { bottom: 28%; right: 42%; z-index: 14; }
+
+/* =============================================
+   VITALS PULSE BUBBLE
+   ============================================= */
+.vitals-bubble { width: 220px; }
+
+.vitals-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.heart-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transition: background 0.3s ease;
+  animation: pulse-red 1.2s ease-in-out infinite;
+}
+
+.vitals-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.vitals-bpm {
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease;
+}
+
+.vitals-unit {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.vitals-waveform svg {
+  width: 100%;
+  display: block;
+  height: 44px;
+}
+
+/* =============================================
+   NUTRITION BUBBLE
+   ============================================= */
+.nutrition-bubble { width: 220px; }
+
+.nutrition-icons-area {
+  position: relative;
+  height: 68px;
+  margin: 0.5rem 0;
+}
+
+.food-icon {
+  position: absolute;
+  font-size: 22px;
+  line-height: 1;
+  cursor: default;
+  user-select: none;
+  will-change: transform;
+}
+
+.nutrition-status {
+  margin-top: 0.25rem;
+}
+
+.nutrition-text-main {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+  min-height: 1.2em;
+  transition: color 0.3s ease;
+}
+
+.nutrition-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nutrition-bar-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(16, 185, 129, 0.12);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.nutrition-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #006D66, #10b981);
+  border-radius: 99px;
+  transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nutrition-bar-pct {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #10b981;
+  min-width: 28px;
+}
+
+/* =============================================
+   RECOVERY BUBBLE
+   ============================================= */
+.recovery-bubble { width: 240px; }
+
+.recovery-body {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.recovery-arc-wrap svg { display: block; flex-shrink: 0; }
+
+.recovery-info { flex: 1; }
+
+.recovery-metrics { display: flex; flex-direction: column; gap: 6px; }
+
+.recovery-metric-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.recovery-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+}
+
+.recovery-label {
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.recovery-val {
+  font-weight: 600;
+  color: var(--teal-dark);
+  font-size: 0.78rem;
+}
+
+.recovery-reveal {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+}
+
+.recovery-reveal.visible {
+  max-height: 80px;
+  opacity: 1;
+}
+
+.recovery-reveal .reveal-text {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0 0 0.25rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.recovery-reveal.visible .reveal-text { opacity: 1; transform: translateY(0); }
+.recovery-reveal.visible .reveal-text:nth-child(1) { transition-delay: 0.05s; }
+.recovery-reveal.visible .reveal-text:nth-child(2) { transition-delay: 0.15s; }

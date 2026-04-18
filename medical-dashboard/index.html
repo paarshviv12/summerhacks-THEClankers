@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMPLE - Medical Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top spacing adjusted, navbar removed -->
+
+    <!-- Ribbon 1 above hero -->
+    <div class="ribbon ribbon-black">
+        <div class="marquee-track">
+            <div class="marquee-content">Telehealth &middot; Wellness Insights &middot; Vitals Tracking &middot; Med Reminders &middot; Telehealth &middot; Wellness Insights &middot; Vitals Tracking &middot; Med Reminders &middot;&nbsp;</div>
+            <div class="marquee-content">Telehealth &middot; Wellness Insights &middot; Vitals Tracking &middot; Med Reminders &middot; Telehealth &middot; Wellness Insights &middot; Vitals Tracking &middot; Med Reminders &middot;&nbsp;</div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Curved Branding Arc -->
+        <div class="hero-branding-arc">
+            <svg class="arc-svg" viewBox="0 0 800 400">
+                <path id="textArc" d="M 100,200 A 300,180 0 0,1 700,200" class="arc-text-path" />
+                <text class="arc-text">
+                    <textPath href="#textArc" startOffset="50%" text-anchor="middle">
+                        <tspan class="you-text">you</tspan> <tspan class="first-text">FIRST</tspan> &nbsp;
+                        <tspan class="you-text">you</tspan> <tspan class="first-text">FIRST</tspan> &nbsp;
+                        <tspan class="you-text">you</tspan> <tspan class="first-text">FIRST</tspan>
+                    </textPath>
+                </text>
+            </svg>
+        </div>
+        <!-- Text completely removed securely, leaving the plain teal grid structure intact -->
+    </section>
+
+    <!-- Ribbon 2 below hero -->
+    <div class="ribbon ribbon-black">
+        <div class="marquee-track marquee-reverse">
+            <div class="marquee-content">Telehealth &middot; Wellness Insights &middot; Vitals Tracking &middot; Med Reminders &middot; Telehealth &middot; Wellness Insights &middot; Vitals Tracking &middot; Med Reminders &middot;&nbsp;</div>
+            <div class="marquee-content">Telehealth &middot; Wellness Insights &middot; Vitals Tracking &middot; Med Reminders &middot; Telehealth &middot; Wellness Insights &middot; Vitals Tracking &middot; Med Reminders &middot;&nbsp;</div>
+        </div>
+    </div>
+
+    <!-- Doctor Transition Space -->
+    <div class="doctor-container">
+        <img src="clay-doctor.png" alt="3D Doctor" class="clay-doctor">
+    </div>
+
+    <!-- Data Bubbles Zone — overlaps the doctor area, flanking left and right -->
+    <section class="bubbles-zone" id="bubblesZone">
+        <!-- Left Column -->
+        <div class="bubbles-col bubbles-left">
+            <!-- Bubble 1: Hemoglobin -->
+            <div class="data-bubble-wrapper" id="bubble1">
+                <div class="data-bubble hemoglobin-bubble">
+                    <div class="bubble-title">Hemoglobin <span class="status-badge status-low">Low</span></div>
+                    <div class="hemo-value-row">
+                        <span class="hemo-value" id="hemoValue">10.2</span>
+                        <span class="hemo-unit">g/dL</span>
+                    </div>
+                    <div class="hemo-waveform">
+                        <svg viewBox="0 0 200 44" preserveAspectRatio="none" style="overflow:visible">
+                            <path d="M0 22 Q 25 22 37 14 T 62 30 T 87 14 T 112 30 T 137 14 T 162 30 T 200 22" stroke="rgba(239,68,68,0.12)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <path class="waveform-line waveform-line--active" d="M0 22 Q 25 22 37 14 T 62 30 T 87 14 T 112 30 T 137 14 T 162 30 T 200 22" stroke-width="2.5" fill="none" stroke-linecap="round" pathLength="1"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bubble 2: Daily Goals Rings -->
+            <div class="data-bubble-wrapper" id="bubble2">
+                <div class="data-bubble rings-bubble">
+                    <div class="bubble-title" style="justify-content:center">Daily Goals</div>
+                    <div class="health-rings">
+                        <svg width="120" height="120" viewBox="0 0 110 110">
+                            <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(0,109,102,0.08)" stroke-width="9"/>
+                            <circle cx="55" cy="55" r="33" fill="none" stroke="rgba(0,109,102,0.08)" stroke-width="9"/>
+                            <circle cx="55" cy="55" r="20" fill="none" stroke="rgba(0,109,102,0.08)" stroke-width="9"/>
+                            <circle class="ring-fill ring-1" cx="55" cy="55" r="46" fill="none" stroke="#ef4444" stroke-width="9" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="200" style="transform-origin:center;transform:rotate(-90deg);transition:stroke-dashoffset 0.9s cubic-bezier(0.4,0,0.2,1) 0s;opacity:0.6"/>
+                            <circle class="ring-fill ring-2" cx="55" cy="55" r="33" fill="none" stroke="#10b981" stroke-width="9" stroke-linecap="round" stroke-dasharray="207" stroke-dashoffset="150" style="transform-origin:center;transform:rotate(-90deg);transition:stroke-dashoffset 0.9s cubic-bezier(0.4,0,0.2,1) 0.12s;opacity:0.6"/>
+                            <circle class="ring-fill ring-3" cx="55" cy="55" r="20" fill="none" stroke="#3b82f6" stroke-width="9" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="95" style="transform-origin:center;transform:rotate(-90deg);transition:stroke-dashoffset 0.9s cubic-bezier(0.4,0,0.2,1) 0.24s;opacity:0.6"/>
+                        </svg>
+                    </div>
+                    <div class="rings-legend">
+                        <span style="display:flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:50%;background:#ef4444;flex-shrink:0"></span>Active</span>
+                        <span style="display:flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:50%;background:#10b981;flex-shrink:0"></span>Sleep</span>
+                        <span style="display:flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:50%;background:#3b82f6;flex-shrink:0"></span>Recov</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="bubbles-col bubbles-right">
+            <!-- Bubble 3: Recovery Score -->
+            <div class="data-bubble-wrapper" id="bubble3">
+                <div class="data-bubble recovery-bubble">
+                    <div class="bubble-title">Recovery Score <span class="status-badge" style="background:rgba(16,185,129,0.12);color:#10b981">Good</span></div>
+                    <div class="recovery-body">
+                        <div class="recovery-arc-wrap">
+                            <svg width="96" height="96" viewBox="0 0 96 96">
+                                <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(0,109,102,0.12)" stroke-width="10"/>
+                                <circle class="recovery-arc-fill" cx="48" cy="48" r="38" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76" transform="rotate(-90 48 48)" style="transition:stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)"/>
+                                <text x="48" y="44" text-anchor="middle" style="font-size:18px;font-weight:700;fill:#1a1a1a;font-family:Inter,sans-serif" id="recoveryScore">0</text>
+                                <text x="48" y="60" text-anchor="middle" style="font-size:9px;fill:#555;font-family:Inter,sans-serif;font-weight:500;letter-spacing:0.06em">/ 100</text>
+                            </svg>
+                        </div>
+                        <div class="recovery-info">
+                            <div class="recovery-metrics">
+                                <div class="recovery-metric-row"><span class="recovery-dot" style="background:#10b981"></span><span class="recovery-label">Sleep</span><span class="recovery-val">7.4h</span></div>
+                                <div class="recovery-metric-row"><span class="recovery-dot" style="background:#10b981"></span><span class="recovery-label">Stress</span><span class="recovery-val">Low</span></div>
+                                <div class="recovery-metric-row"><span class="recovery-dot" style="background:#10b981"></span><span class="recovery-label">HRV</span><span class="recovery-val">48ms</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bubble 4: AI Insight -->
+            <div class="data-bubble-wrapper" id="bubble4">
+                <div class="data-bubble ai-bubble">
+                    <div class="bubble-sweep"></div>
+                    <div class="bubble-title">AI Insight <span class="status-badge status-monitor">Monitor</span></div>
+                    <div class="insight-text">Mild Iron Deficiency Detected</div>
+                    <div class="insight-extra">
+                        <hr class="insight-divider"/>
+                        <p class="reveal-text">→ Consider iron-rich foods</p>
+                        <p class="reveal-text">→ Schedule follow-up in 4 wks</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll items section -->
+    <section class="scroll-container">
+        <div class="scroll-card" style="--index: 0">
+            <div class="card-inner">
+                <div class="card-header">
+                    <h2>01 &middot; Vital Stats Tracking</h2>
+                </div>
+                <div class="card-content">
+                    <div class="content-wrapper">
+                        <p>Monitor your heart rate, blood pressure, and respiratory rhythm seamlessly integrated with wearable tech. Get real-time alerts if anomalies are detected.</p>
+                        <p>Our vital stats tracking doesn't just read numbers—it builds a continuous historical profile of your health. With integrations across major platforms, all your day-to-day metrics stream effortlessly into one unified, secure data lake.</p>
+                        <p>Advanced predictive algorithms monitor minute variations in your pulse and sleep patterns, offering preventative warnings long before overt symptoms manifest.</p>
+                        <div class="mock-data">
+                            <div class="data-box">HR: 72 bpm</div>
+                            <div class="data-box">BP: 120/80</div>
+                            <div class="data-box">SpO2: 99%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-card" style="--index: 1">
+            <div class="card-inner">
+                <div class="card-header">
+                    <h2>02 &middot; Medication Reminders</h2>
+                </div>
+                <div class="card-content">
+                    <div class="content-wrapper">
+                        <p>Automated scheduling and notifications to ensure consistency with your prescribed medicines. Never miss a dose with our smart push alerts.</p>
+                        <p>Tracking medication adherence is a cornerstone of effective chronic condition management. The dashboard cross-references your current prescriptions against a global pharmaceutical database, alerting you to potential dangerous drug interactions if a new medication is added.</p>
+                        <p>You can even share adherence logs directly with your care provider or family members, giving everyone peace of mind. Refill reminders are sent directly to your local pharmacy for absolute convenience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-card" style="--index: 2">
+            <div class="card-inner">
+                <div class="card-header">
+                    <h2>03 &middot; Telehealth Connect</h2>
+                </div>
+                <div class="card-content">
+                    <div class="content-wrapper">
+                        <p>Direct virtual consultations with your primary care physician or specialist, secured by end-to-end encryption to protect patient confidentiality. Access care from anywhere.</p>
+                        <p>Telehealth Connect eliminates the waiting room. Need urgent advice? Connect via high-definition video directly from your laptop or smartphone. The physician on the other end automatically receives your live vitals during the call.</p>
+                        <p>Follow-up summaries, prescriptions, and digital referrals are stored permanently in your medical records vault, fully compliant with HIPAA and international data protection laws. Care when you need it, exactly where you need it.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-card" style="--index: 3">
+            <div class="card-inner">
+                <div class="card-header">
+                    <h2>04 &middot; Wellness Insights</h2>
+                </div>
+                <div class="card-content">
+                    <div class="content-wrapper">
+                        <p>AI-driven analysis of your overall health metrics. Receive personalized recommendations to improve your lifestyle, dietary habits, and fitness routines.</p>
+                        <p>Moving beyond reactive care, Wellness Insights acts as your proactive health coach. By evaluating data patterns over months and years, the dashboard identifies your baseline and suggests subtle micro-habits—like increasing water intake or optimizing sleep duration—that significantly improve longevity.</p>
+                        <p>Access exclusive resources including guided meditation, stretching regimens tailored to your mobility level, and nutritional plans custom-built to mitigate individual risk factors. You are not just avoiding illness; you are maximizing vitality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diet Ribbon completely removed per request -->
+
+    <!-- Lab Report translator section completely removed preserving the black Footer -->
+    <!-- Ribbon below lab report -->
+    <div class="ribbon ribbon-teal" style="color: #000;">
+        <div class="marquee-track marquee-reverse">
+            <div class="marquee-content">Diabetes &middot; Hypertension &middot; Asthma &middot; Migraine &middot; Arthritis &middot; Insomnia &middot; Anemia &middot;&nbsp;</div>
+            <div class="marquee-content">Diabetes &middot; Hypertension &middot; Asthma &middot; Migraine &middot; Arthritis &middot; Insomnia &middot; Anemia &middot;&nbsp;</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">SAMPLE Dashboard</div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 SAMPLE Medical Dashboard. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Bottom QR Drawer -->
+    <div class="bottom-drawer" id="qrDrawer">
+        <div class="drawer-toggle-wrapper">
+            <div class="drawer-toggle" id="qrToggle">
+                <!-- White Smiley SVG -->
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                    <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                    <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                </svg>
+            </div>
+        </div>
+        <div class="drawer-content">
+            <h3 class="qr-title">Get Started</h3>
+            <div class="qr-box">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://example.com/app" alt="App QR Code">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

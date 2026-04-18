@@ -1,0 +1,366 @@
+/* ============================================================
+   HEALTH BUBBLES — self-contained stylesheet
+   Drop into any project. No global side-effects.
+   All selectors are namespaced under .hb-* 
+   ============================================================ */
+
+/* ── Float keyframes ──────────────────────────────────────── */
+@keyframes hb-float-a {
+  0%, 100% { transform: translateY(0px); }
+  40%       { transform: translateY(-10px); }
+  70%       { transform: translateY(-5px); }
+}
+@keyframes hb-float-b {
+  0%, 100% { transform: translateY(0px); }
+  30%       { transform: translateY(-7px); }
+  65%       { transform: translateY(-13px); }
+}
+@keyframes hb-float-c {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+/* center-column bubbles: preserve the -50% vertical centering */
+@keyframes hb-float-ml {
+  0%, 100% { transform: translateY(calc(-50% + 0px)); }
+  45%       { transform: translateY(calc(-50% - 9px)); }
+  75%       { transform: translateY(calc(-50% - 4px)); }
+}
+@keyframes hb-float-mr {
+  0%, 100% { transform: translateY(calc(-50% + 0px)); }
+  35%       { transform: translateY(calc(-50% - 12px)); }
+  70%       { transform: translateY(calc(-50% - 5px)); }
+}
+
+/* ── Shared badge / status animations ────────────────────── */
+@keyframes hb-pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+  50%       { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2); }
+}
+
+/* ── Hemoglobin waveform ──────────────────────────────────── */
+@keyframes hb-hemo-draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes hb-hemo-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.35)); }
+  50%       { filter: drop-shadow(0 0 7px rgba(239, 68, 68, 0.85)); }
+}
+
+/* ============================================================
+   BUBBLE POSITIONS
+   Use these on the outer .hb-wrapper div in your layout.
+   Two-layer pattern: wrapper handles float, inner .hb-bubble
+   handles hover — they never fight over transform.
+   ============================================================ */
+.hb-wrapper {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Float animation lives on the wrapper */
+.hb-pos-tl { top: 6%;  left: 10%; z-index: 11; animation: hb-float-a 9s ease-in-out infinite; }
+.hb-pos-bl { bottom: 6%; left: 10%; z-index: 11; animation: hb-float-c 8.5s ease-in-out infinite; }
+.hb-pos-tr { top: 6%;  right: 10%; z-index: 13; animation: hb-float-b 8s ease-in-out infinite; }
+.hb-pos-br { bottom: 6%; right: 10%; z-index: 11; animation: hb-float-c 9.5s ease-in-out infinite; }
+
+/* Center-column: no static transform — animation handles translateY(-50%) */
+.hb-pos-ml { top: 50%; left: 7%;  z-index: 12; animation: hb-float-ml 11s ease-in-out infinite; }
+.hb-pos-mr { top: 50%; right: 7%; z-index: 12; animation: hb-float-mr 10s ease-in-out infinite; }
+
+/* ============================================================
+   BASE BUBBLE CARD
+   Hover transforms live here — isolated from the float wrapper
+   ============================================================ */
+.hb-bubble {
+  background: var(--glass-bg, rgba(255,255,255,0.72));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border, rgba(255,255,255,0.45));
+  box-shadow: var(--glass-shadow, 0 8px 32px rgba(0,0,0,0.08));
+  border-radius: 24px;
+  padding: 1.5rem;
+  cursor: default;
+  will-change: transform;
+  pointer-events: auto;
+  /* Hover transition — only transform/shadow/border-color, never animation */
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.28s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.28s ease;
+  transform-style: preserve-3d;
+}
+
+/* ── Shared inner elements ────────────────────────────────── */
+.hb-title {
+  font-size: 0.82rem;
+  color: var(--text-muted, #888);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hb-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hb-badge--low {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  animation: hb-pulse-red 2.5s ease-in-out infinite;
+}
+.hb-badge--monitor {
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+}
+.hb-badge--good {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+}
+.hb-badge--improving {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+}
+
+.hb-divider {
+  border: none;
+  border-top: 1px solid var(--glass-border, rgba(255,255,255,0.45));
+  margin: 0.5rem 0;
+}
+
+.hb-reveal-text {
+  font-size: 0.875rem;
+  color: var(--text-muted, #888);
+  margin: 0 0 0.3rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* ============================================================
+   HEMOGLOBIN BUBBLE
+   ============================================================ */
+.hb-hemoglobin { width: 240px; }
+
+.hb-hemo-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0.5rem 0 0.75rem;
+}
+.hb-hemo-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--teal-dark, #006D66);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease;
+}
+.hb-hemo-unit { font-size: 0.85rem; color: var(--text-muted, #888); }
+
+.hb-waveform-line {
+  stroke: rgba(239, 68, 68, 0.18);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.hb-waveform-line--active {
+  stroke: #ef4444;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation:
+    hb-hemo-draw 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+    hb-hemo-glow 1.6s ease-in-out infinite;
+}
+
+/* ============================================================
+   RINGS BUBBLE
+   ============================================================ */
+.hb-rings { width: 220px; text-align: center; }
+
+.hb-rings-svg-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.75rem 0;
+}
+.hb-rings-legend {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-muted, #888);
+  font-weight: 500;
+}
+
+/* ============================================================
+   AI INSIGHT BUBBLE
+   ============================================================ */
+.hb-insight { width: 260px; overflow: hidden; position: relative; }
+
+.hb-sweep {
+  pointer-events: none;
+  position: absolute;
+  top: 0; left: -120%;
+  width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%);
+  transform: skewX(-18deg);
+  transition: left 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hb-insight.hb-hovered .hb-sweep { left: 130%; }
+
+.hb-insight-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--teal-dark, #006D66);
+  line-height: 1.45;
+  margin: 0.5rem 0;
+}
+.hb-insight-extra {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+}
+.hb-insight-extra.hb-visible { max-height: 120px; opacity: 1; }
+.hb-insight-extra.hb-visible .hb-reveal-text { opacity: 1; transform: translateY(0); }
+.hb-insight-extra.hb-visible .hb-reveal-text:nth-child(1) { transition-delay: 0.08s; }
+.hb-insight-extra.hb-visible .hb-reveal-text:nth-child(2) { transition-delay: 0.18s; }
+.hb-insight-extra.hb-visible .hb-reveal-text:nth-child(3) { transition-delay: 0.28s; }
+
+/* ============================================================
+   VITALS PULSE BUBBLE
+   ============================================================ */
+.hb-vitals { width: 220px; }
+
+.hb-vitals-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hb-heart-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transition: background 0.3s ease;
+  animation: hb-pulse-red 1.2s ease-in-out infinite;
+}
+.hb-vitals-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0.5rem 0 0.75rem;
+}
+.hb-vitals-bpm {
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease;
+}
+.hb-vitals-unit { font-size: 0.85rem; color: var(--text-muted, #888); }
+.hb-vitals-waveform svg { width: 100%; display: block; height: 44px; }
+
+/* ============================================================
+   NUTRITION BUBBLE
+   ============================================================ */
+.hb-nutrition { width: 220px; }
+
+.hb-nutrition-icons {
+  position: relative;
+  height: 68px;
+  margin: 0.5rem 0;
+}
+.hb-food-icon {
+  position: absolute;
+  font-size: 22px;
+  line-height: 1;
+  cursor: default;
+  user-select: none;
+  will-change: transform;
+}
+.hb-nutrition-text {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+  min-height: 1.2em;
+  transition: color 0.3s ease;
+}
+.hb-bar-wrap { display: flex; align-items: center; gap: 8px; }
+.hb-bar-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(16, 185, 129, 0.12);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.hb-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #006D66, #10b981);
+  border-radius: 99px;
+  transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hb-bar-pct { font-size: 0.75rem; font-weight: 600; color: #10b981; min-width: 28px; }
+
+/* ============================================================
+   RECOVERY BUBBLE
+   ============================================================ */
+.hb-recovery { width: 240px; }
+
+.hb-recovery-body {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0 0.25rem;
+}
+.hb-recovery-info { flex: 1; }
+.hb-recovery-metrics { display: flex; flex-direction: column; gap: 6px; }
+.hb-recovery-row { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; }
+.hb-recovery-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; transition: background 0.3s ease; }
+.hb-recovery-label { color: var(--text-muted, #888); flex: 1; }
+.hb-recovery-val { font-weight: 600; color: var(--teal-dark, #006D66); font-size: 0.78rem; }
+
+.hb-recovery-reveal {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+}
+.hb-recovery-reveal.hb-visible { max-height: 80px; opacity: 1; }
+.hb-recovery-reveal.hb-visible .hb-reveal-text { opacity: 1; transform: translateY(0); }
+.hb-recovery-reveal.hb-visible .hb-reveal-text:nth-child(1) { transition-delay: 0.05s; }
+.hb-recovery-reveal.hb-visible .hb-reveal-text:nth-child(2) { transition-delay: 0.15s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .hb-pos-tl { left: 4%; top: 5%; }
+  .hb-pos-bl { left: 4%; bottom: 5%; }
+  .hb-pos-tr { right: 4%; top: 5%; }
+  .hb-pos-br { right: 4%; bottom: 5%; }
+  .hb-pos-ml { left: 2%; }
+  .hb-pos-mr { right: 2%; }
+}
+@media (max-width: 768px) {
+  .hb-pos-tl, .hb-pos-bl,
+  .hb-pos-tr, .hb-pos-br,
+  .hb-pos-ml, .hb-pos-mr { display: none; }
+}

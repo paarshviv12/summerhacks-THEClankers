@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Sticky Scrolling</title>
+    <link rel="stylesheet" href="scrolling.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="demo-spacer">
+        <h1>Scroll Down for Dynamic Effect</h1>
+    </div>
+
+    <!-- Scroll items section -->
+    <section class="scroll-container">
+        <div class="scroll-card" style="--index: 0">
+            <div class="card-inner">
+                <div class="card-header">
+                    <h2>01 &middot; Vital Stats Tracking</h2>
+                </div>
+                <div class="card-content">
+                    <div class="content-wrapper">
+                        <p>Monitor your heart rate, blood pressure, and respiratory rhythm seamlessly integrated with wearable tech. Get real-time alerts if anomalies are detected.</p>
+                        <p>Our vital stats tracking doesn't just read numbers—it builds a continuous historical profile of your health. With integrations across major platforms, all your day-to-day metrics stream effortlessly into one unified, secure data lake.</p>
+                        <p>Advanced predictive algorithms monitor minute variations in your pulse and sleep patterns, offering preventative warnings long before overt symptoms manifest.</p>
+                        <div class="mock-data">
+                            <div class="data-box">HR: 72 bpm</div>
+                            <div class="data-box">BP: 120/80</div>
+                            <div class="data-box">SpO2: 99%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-card" style="--index: 1">
+            <div class="card-inner">
+                <div class="card-header">
+                    <h2>02 &middot; Medication Reminders</h2>
+                </div>
+                <div class="card-content">
+                    <div class="content-wrapper">
+                        <p>Automated scheduling and notifications to ensure consistency with your prescribed medicines. Never miss a dose with our smart push alerts.</p>
+                        <p>Tracking medication adherence is a cornerstone of effective chronic condition management. The dashboard cross-references your current prescriptions against a global pharmaceutical database, alerting you to potential dangerous drug interactions if a new medication is added.</p>
+                        <p>You can even share adherence logs directly with your care provider or family members, giving everyone peace of mind. Refill reminders are sent directly to your local pharmacy for absolute convenience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-card" style="--index: 2">
+            <div class="card-inner">
+                <div class="card-header">
+                    <h2>03 &middot; Telehealth Connect</h2>
+                </div>
+                <div class="card-content">
+                    <div class="content-wrapper">
+                        <p>Direct virtual consultations with your primary care physician or specialist, secured by end-to-end encryption to protect patient confidentiality. Access care from anywhere.</p>
+                        <p>Telehealth Connect eliminates the waiting room. Need urgent advice? Connect via high-definition video directly from your laptop or smartphone. The physician on the other end automatically receives your live vitals during the call.</p>
+                        <p>Follow-up summaries, prescriptions, and digital referrals are stored permanently in your medical records vault, fully compliant with HIPAA and international data protection laws. Care when you need it, exactly where you need it.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-card" style="--index: 3">
+            <div class="card-inner">
+                <div class="card-header">
+                    <h2>04 &middot; Wellness Insights</h2>
+                </div>
+                <div class="card-content">
+                    <div class="content-wrapper">
+                        <p>AI-driven analysis of your overall health metrics. Receive personalized recommendations to improve your lifestyle, dietary habits, and fitness routines.</p>
+                        <p>Moving beyond reactive care, Wellness Insights acts as your proactive health coach. By evaluating data patterns over months and years, the dashboard identifies your baseline and suggests subtle micro-habits—like increasing water intake or optimizing sleep duration—that significantly improve longevity.</p>
+                        <p>Access exclusive resources including guided meditation, stretching regimens tailored to your mobility level, and nutritional plans custom-built to mitigate individual risk factors. You are not just avoiding illness; you are maximizing vitality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="demo-spacer">
+        <h1>Scroll Up</h1>
+    </div>
+
+    <script src="scrolling.js"></script>
+</body>
+</html>
